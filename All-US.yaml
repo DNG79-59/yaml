@@ -1,0 +1,159 @@
+mode: rule
+log-level: warning
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range-v6: fc00::/18
+  cache-algorithm: arc
+  listen: :53
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  fake-ip-filter:
+  - geosite:cn
+  - geosite:private
+  - +.steamcdn-a.akamaihd.net
+  - +.api.steampowered.com
+  - +.cm.steampowered.com
+  - +.steamserver.net
+  - +.api.wizconnected.cn
+  - +.sodalife.xyz
+  - +.hnnx.com
+  - +.battleofballs.com
+  - +.59wanmei.com
+  - +.17wanxiao.com
+  - +.updates.cdn-apple.com
+  - +.aihuoshi.net
+  - +.hsmap.com
+  - +.huoshi.cloud
+  - +.vicp.fun
+  - +.checkhere.top
+  - +.time.windows.com
+  - +.duolingo.cn
+  - +.taobao.com
+  - +.dngh.space
+proxy-providers:
+  Subscribe:
+    type: http
+    url: https://leaf-3001.dngh.space/2cXaAxRGfddmGz2yx1wA/download/collection/ALL-US
+    interval: 7200
+    path: ./proxy_providers/Subscribe.yaml
+    benchmark-url: http://cp.cloudflare.com
+    benchmark-timeout: 2
+proxies:
+- name: leaf-v+r
+  type: vless
+  server: 192.129.211.150
+  port: 443
+  uuid: 8786eb4c-fea5-4f12-c07b-4229fa702c7b
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  skip-cert-verify: false
+  xudp: true
+  reality-opts:
+    public-key: AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs
+    short-id: 887ffd18
+  network: tcp
+  encryption: none
+  servername: download.lenovo.com
+- name: leaf-cdn
+  type: vless
+  server: leaf.dngh.space
+  port: 8443
+  uuid: 1673661d-9643-492b-a4f4-8adb319b429e
+  network: ws
+  tls: true
+  ws-opts:
+    path: /sudhgs
+    Host: leaf.dngh.space
+  servername: leaf.dngh.space
+- name: leaf-hy2
+  type: hysteria2
+  server: 192.129.211.150
+  port: 443
+  ports: 20000-50000
+  hop-interval: 30
+  password: f9cea999
+  sni: www.apple.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+proxy-groups:
+  - name: Local US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - leaf-v+r
+      - leaf-cdn
+      - leaf-hy2
+  - name: Airport US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    include-all: true
+    filter: '(?i)^(?!.*leaf).*(美国|US|United States|USA|United States of America|America|美利坚|美利坚合众国|美洲|美國|美國合眾國|美國聯邦|美國聯邦政府).*'
+  - name: Proxy
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - Local US
+      - Airport US
+rules:
+  - RULE-SET,个人代理,Proxy,no-resolve
+  - RULE-SET,个人直连,DIRECT,no-resolve
+  - RULE-SET,apple-cn,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - RULE-SET,private,DIRECT,no-resolve
+  - RULE-SET,privatecidr,DIRECT,no-resolve
+  - MATCH,Proxy
+rule-providers:
+  个人直连:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelDirect.yaml
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelDirect.txt
+  个人代理:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelProxy.txt
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelProxy.txt
+  apple-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/apple-cn.yaml
+    url: https://fastly.jsdelivr.net/gh/xndeye/rule-merger@release/apple@cn.yaml
+    interval: 86400
+  private:
+    type: http
+    format: yaml
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+    path: ./ruleset/private.yaml
+    interval: 86400
+  privatecidr:
+    type: http
+    format: yaml
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/clash/ipcidr/private.txt
+    path: ./ruleset/privatecidr.yaml
+    interval: 86400
