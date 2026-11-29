@@ -118,7 +118,7 @@ proxies:
 - type: hysteria2
   name: leaf | US hy2
   server: 192.129.211.150
-  port: 45636
+  port: 443
   ports: 20000-50000
   hop-interval: 30
   password: f9cea999
@@ -1014,7 +1014,6 @@ rules:
 - GEOIP,LAN,DIRECT,no-resolve
 - RULE-SET,private,DIRECT,no-resolve
 - RULE-SET,privatecidr,DIRECT,no-resolve
-- RULE-SET,proxy,Proxy,no-resolve
 - MATCH,Proxy
 rule-providers:
   个人直连:
