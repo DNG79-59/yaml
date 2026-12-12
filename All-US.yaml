@@ -46,6 +46,12 @@ proxy-providers:
     path: ./proxy_providers/Subscribe.yaml
     benchmark-url: http://cp.cloudflare.com
     benchmark-timeout: 2
+  leaf-cdn:
+    type: http
+    url: https://leaf-3001.dngh.space/2cXaAxRGfddmGz2yx1wA/download/cf-new-proxy?target=ClashMeta
+    path: ./proxy_providers/leaf-cdn.yaml
+    benchmark-url: http://cp.cloudflare.com
+    interval: 7200
 proxies:
 - name: leaf-v+r
   type: vless
@@ -96,19 +102,27 @@ proxy-groups:
       - leaf-v+r
       - leaf-cdn
       - leaf-hy2
+  - name: CF US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    use:
+      - leaf-cdn
   - name: Airport US
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 100
-    include-all: true
-    filter: '(?i)^(?!.*leaf).*(美国|US|United States|USA|United States of America|America|美利坚|美利坚合众国|美洲|美國|美國合眾國|美國聯邦|美國聯邦政府).*'
+    use:
+      - Subscribe
   - name: Proxy
     type: fallback
     url: http://www.gstatic.com/generate_204
     interval: 300
     proxies:
       - Local US
+      - CF US
       - Airport US
 rules:
   - RULE-SET,个人代理,Proxy,no-resolve
