@@ -1,0 +1,188 @@
+# 独立静态试用配置：面向较新的 Mihomo 内核；无需 Python、构建或机场订阅下载。
+# 机场凭据复用 localMin.yaml 的快照；失效时需手动替换。规则集仍需联网下载。
+# Auto 的候选按顺序排列：直连 leaf -> 各条独立链式 leaf -> 美国机场。
+# 使用扁平 fallback，直接探测完整出口路径，避免嵌套组健康状态造成歧义。
+# 链式使用 VLESS/Reality over TCP，不依赖中转的 UDP；链式节点关闭 UDP。
+# TCP 探测不代表 UDP、特定网站或实际出口 IP 一定正常；游戏/QUIC 需另测。
+# 60 秒探测并非无缝切换保证；恢复后会优先回切，已有连接可能需要重建。
+# leaf-cdn 必须与其他 leaf 使用同一实际出口；请通过出口 IP 网站实测。
+# 仅对命中 Proxy 的流量实施此策略，国内/个人直连规则保持 All-US.yaml 行为。
+mode: rule
+log-level: warning
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range-v6: fc00::/18
+  cache-algorithm: arc
+  listen: :53
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  fake-ip-filter:
+  - geosite:cn
+  - geosite:private
+  - +.steamcdn-a.akamaihd.net
+  - +.api.steampowered.com
+  - +.cm.steampowered.com
+  - +.steamserver.net
+  - +.api.wizconnected.cn
+  - +.sodalife.xyz
+  - +.hnnx.com
+  - +.battleofballs.com
+  - +.59wanmei.com
+  - +.17wanxiao.com
+  - +.updates.cdn-apple.com
+  - +.aihuoshi.net
+  - +.hsmap.com
+  - +.huoshi.cloud
+  - +.vicp.fun
+  - +.checkhere.top
+  - +.time.windows.com
+  - +.duolingo.cn
+  - +.taobao.com
+  - +.dngh.space
+proxies:
+  - {"type": "vless", "name": "leaf-v+r", "server": "192.129.211.150", "port": 443, "uuid": "8786eb4c-fea5-4f12-c07b-4229fa702c7b", "udp": true, "tls": true, "flow": "xtls-rprx-vision", "client-fingerprint": "chrome", "skip-cert-verify": false, "xudp": true, "reality-opts": {"public-key": "AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs", "short-id": "887ffd18"}, "network": "tcp", "encryption": "none", "servername": "download.lenovo.com"}
+  - {"name": "leaf-cdn", "type": "vless", "server": "leaf.dngh.space", "port": 8443, "uuid": "1673661d-9643-492b-a4f4-8adb319b429e", "network": "ws", "tls": true, "ws-opts": {"path": "/sudhgs", "headers": {"Host": "leaf.dngh.space"}}, "servername": "leaf.dngh.space"}
+  - {"type": "hysteria2", "name": "leaf-hy2", "server": "192.129.211.150", "port": 443, "ports": "20000-50000", "hop-interval": 30, "password": "f9cea999", "sni": "www.apple.com", "skip-cert-verify": true, "alpn": ["h3"]}
+  - {"name": "ldy-美国-IPLC-01", "type": "anytls", "server": "v2ab.allidns.com", "port": 23717, "password": "3382aab5-e8f1-3f61-bbe3-695014c09dee", "sni": "space.bilibili.com", "skip-cert-verify": true, "client-fingerprint": "chrome", "udp": true, "alpn": ["h2", "http/1.1"]}
+  - {"name": "ky69yun-美国-2×IPLC-01", "type": "vless", "server": "bgpvless-2342ss.834928.xyz", "port": 42473, "uuid": "1f4d44f1-feb6-32ff-bc1e-880cfb05baaf", "udp": true, "tls": true, "network": "tcp", "servername": "bgpvless-2342ss.834928.xyz"}
+  - {"name": "ky69yun-美国-2×IPLC-05", "type": "ss", "server": "general-live-13877.holphappyeveryday.com", "port": 54463, "cipher": "aes-256-gcm", "password": "RbYU0EvHCTph0Y41", "udp": true}
+  - {"name": "HK-ALIYUN", "type": "trojan", "server": "8.218.223.233", "port": 443, "password": "DTtFqdKAh6tXGiFh", "udp": false, "skip-cert-verify": true, "tfo": true}
+  - {"type": "vless", "name": "leaf-chain | HK-ALIYUN", "server": "192.129.211.150", "port": 443, "uuid": "8786eb4c-fea5-4f12-c07b-4229fa702c7b", "udp": false, "tls": true, "flow": "xtls-rprx-vision", "client-fingerprint": "chrome", "skip-cert-verify": false, "reality-opts": {"public-key": "AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs", "short-id": "887ffd18"}, "network": "tcp", "encryption": "none", "servername": "download.lenovo.com", "dialer-proxy": "HK-ALIYUN"}
+  - {"type": "vless", "name": "leaf-chain | ldy-美国-IPLC-01", "server": "192.129.211.150", "port": 443, "uuid": "8786eb4c-fea5-4f12-c07b-4229fa702c7b", "udp": false, "tls": true, "flow": "xtls-rprx-vision", "client-fingerprint": "chrome", "skip-cert-verify": false, "reality-opts": {"public-key": "AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs", "short-id": "887ffd18"}, "network": "tcp", "encryption": "none", "servername": "download.lenovo.com", "dialer-proxy": "ldy-美国-IPLC-01"}
+  - {"type": "vless", "name": "leaf-chain | ky69yun-美国-2×IPLC-01", "server": "192.129.211.150", "port": 443, "uuid": "8786eb4c-fea5-4f12-c07b-4229fa702c7b", "udp": false, "tls": true, "flow": "xtls-rprx-vision", "client-fingerprint": "chrome", "skip-cert-verify": false, "reality-opts": {"public-key": "AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs", "short-id": "887ffd18"}, "network": "tcp", "encryption": "none", "servername": "download.lenovo.com", "dialer-proxy": "ky69yun-美国-2×IPLC-01"}
+  - {"type": "vless", "name": "leaf-chain | ky69yun-美国-2×IPLC-05", "server": "192.129.211.150", "port": 443, "uuid": "8786eb4c-fea5-4f12-c07b-4229fa702c7b", "udp": false, "tls": true, "flow": "xtls-rprx-vision", "client-fingerprint": "chrome", "skip-cert-verify": false, "reality-opts": {"public-key": "AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs", "short-id": "887ffd18"}, "network": "tcp", "encryption": "none", "servername": "download.lenovo.com", "dialer-proxy": "ky69yun-美国-2×IPLC-05"}
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - "Auto"
+      - "Leaf Only"
+      - "Leaf Direct"
+      - "Leaf Chain"
+      - "Airport US"
+# 严格优先级；只有所有 leaf 路径不可用时才使用美国机场。
+  - name: "Auto"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    max-failed-times: 2
+    proxies:
+      - "leaf-v+r"
+      - "leaf-cdn"
+      - "leaf-hy2"
+      - "leaf-chain | HK-ALIYUN"
+      - "leaf-chain | ldy-美国-IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-05"
+      - "ldy-美国-IPLC-01"
+      - "ky69yun-美国-2×IPLC-01"
+      - "ky69yun-美国-2×IPLC-05"
+# 保 IP 模式：所有 leaf 路径失败时允许断网，不降级机场出口。
+  - name: "Leaf Only"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    max-failed-times: 2
+    proxies:
+      - "leaf-v+r"
+      - "leaf-cdn"
+      - "leaf-hy2"
+      - "leaf-chain | HK-ALIYUN"
+      - "leaf-chain | ldy-美国-IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-05"
+  - name: "Leaf Direct"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    max-failed-times: 2
+    proxies:
+      - "leaf-v+r"
+      - "leaf-cdn"
+      - "leaf-hy2"
+  - name: "Leaf Chain"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    max-failed-times: 2
+    proxies:
+      - "leaf-chain | HK-ALIYUN"
+      - "leaf-chain | ldy-美国-IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-01"
+      - "leaf-chain | ky69yun-美国-2×IPLC-05"
+  - name: "Airport US"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 5000
+    lazy: false
+    max-failed-times: 2
+    proxies:
+      - "ldy-美国-IPLC-01"
+      - "ky69yun-美国-2×IPLC-01"
+      - "ky69yun-美国-2×IPLC-05"
+
+rules:
+  - RULE-SET,个人代理,Proxy,no-resolve
+  - RULE-SET,个人直连,DIRECT,no-resolve
+  - RULE-SET,apple-cn,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - RULE-SET,private,DIRECT,no-resolve
+  - RULE-SET,privatecidr,DIRECT,no-resolve
+  - MATCH,Proxy
+rule-providers:
+  个人直连:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelDirect.yaml
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelDirect.txt
+  个人代理:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelProxy.txt
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelProxy.txt
+  apple-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/apple-cn.yaml
+    url: https://fastly.jsdelivr.net/gh/xndeye/rule-merger@release/apple@cn.yaml
+    interval: 86400
+  private:
+    type: http
+    format: yaml
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+    path: ./ruleset/private.yaml
+    interval: 86400
+  privatecidr:
+    type: http
+    format: yaml
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/clash/ipcidr/private.txt
+    path: ./ruleset/privatecidr.yaml
+    interval: 86400
