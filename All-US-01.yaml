@@ -1,45 +1,53 @@
+geox-url:
+  geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat
+  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
+  asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+geodata-mode: false
+geo-auto-update: false
+geo-update-interval: 24
+lgbm-auto-update: false
+lgbm-update-interval: 72
+lgbm-url: ""
+mixed-port: 7890
 mode: rule
 log-level: warning
+allow-lan: false
 ipv6: false
-dns:
-  enable: true
-  ipv6: false
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-range-v6: fc00::/18
-  cache-algorithm: arc
-  listen: :53
-  default-nameserver:
-  - 223.5.5.5
-  - 119.29.29.29
-  nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
-  fake-ip-filter:
-  - geosite:cn
-  - geosite:private
-  - +.steamcdn-a.akamaihd.net
-  - +.api.steampowered.com
-  - +.cm.steampowered.com
-  - +.steamserver.net
-  - +.api.wizconnected.cn
-  - +.sodalife.xyz
-  - +.hnnx.com
-  - +.battleofballs.com
-  - +.59wanmei.com
-  - +.17wanxiao.com
-  - +.updates.cdn-apple.com
-  - +.aihuoshi.net
-  - +.hsmap.com
-  - +.huoshi.cloud
-  - +.vicp.fun
-  - +.checkhere.top
-  - +.time.windows.com
-  - +.duolingo.cn
-  - +.taobao.com
-  - +.dngh.space
-  # Tailscale MagicDNS 不走 fake-ip
-  - +.ts.net
+profile:
+  store-selected: true
+proxies:
+  - name: ts-main
+    type: tailscale
+    auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
+  - client-fingerprint: chrome
+    encryption: mlkem768x25519plus.random.0rtt.aXidWDZaBOXLcJQf-dGPg4QMxYdl_kV6xezMRDsXxdB_W4NKnXa-1JKz94gaBdWZBiIEIzkc0bckgbhij5BcJUrJVLWGRFBgstw9NqVM65hmPcdUs-pIxlw3yiPEQInLfSQCMCw1gek-8bEWSbBnqrMnOmpdMbufkJlIL8yz2wUOsXZZIAgsWVlRuulMpGJBmAAqEfe_EEM1UHWSGpKaOVQD7BPDogoZpdoBzYjBbNvFYSV-P_Bj2hUjr7KxxTMfqiIl38eppJw9FIyX3mQZfjQUNFGtC7SVcltPNIBCqeaoOlpgOMEYDIldeZNHZDqpMjMzEzSrgLEBd4cOqqJ_utKA8lNMOpw2QXg6qazGDQghzFOUoGJiLaCQLiCrGcR_C3EpHrUnjCNcXREVkMyo_AhaMHMhwmuMF3oDG6zONDpdgboOPhkIK1cLU3fFO1QR9UrDbQW9tOeeCGWoYSLFbpJw77yjr3zExfSCy8Y8A2GgYog1KCVhPCAuEaXBpBOpxIheXStWIDsAJvoNH2yQV3gVEbynMKYf0Awn5hRvFqo0rbxsw7Z5vqd-GwGWb5gFbtl4WikRwXgpkomiMZmPOacvG4in1geLdggfmmqmwYMCx9yt-zq8I4mEwrBVocbCAuXI5oasi5ClUjddSIKBJ8N2kkBHr2SYGtkqJ2pPX6dBpDAZ01OerDqZt4ayVpS_zzvPn-dQSUCsaPgLXOQEbbenu5t_dSMF8OmBl2ddiRGhElq740huaZShEtVWe0km54gKFKjPNsZAipyTVUpKnOB_7AaKTauYWCtOSucEEAKTGZqGaNOqcQGJ3zCjsENR5KvAu9HAqzoiT2hNS5hlhBgD83Nnt0SeA5Wkh5u2eAgv4ZuhW0O9p5zAATQ-C5Wd8JSipvEVPxoxigsgsWSdNBq4d6KlxMMcUrV2mHGDToTC9diW_Ke6CZgSqeS28kYrA0xa2qm13ilkGXIimCuhqmCq0RdYb_cCxKy_1uY1UnIEOIq6tjCQNeNlawq8cTRx16qLI5c4xoUKmZJX1gpB2AnCJLgju7aGGSpTk6K8fUpUeDtAzFU4j5iBH8pnHPvMhJummmSv31Ei0CvIctIkK2uyrsSa5iRK9ttwgoTJSIOqV0xmVcxPOHPJ-5Ql1ceGg5kAard6xeY5GUWSW4c-9kcRT6KhFfSlPIsTlDuVrKAIlkwXNbCUcxNr9_ymIhyuurHGJSRS7zduOSukQvUg8eAqASoKC8s_e8o3GMGivvbGxTc0hNemmlIQHAfNQ_XK6rnFk4dPCqabYZpcGzuMviuZm6y_CLusxjSqNSR9gri8QUCLO9lzdaWFDCZMAwt9IeUkwNaViRto8fKHNcAwmCHL9alUkbc5mrog5UDMxWid5euZqgM8YMudxXV2UfYJpQgC5mstajPOLosbyBOtRRHLxDg7G2i6VmmWDqVSUlw9z8rNPGx56ko3RrdzEfJDg2SF3OAXmUwpygDHdOJuisxkv6tbUyA4MRgdaJtFRYMAD_yCZmFvG8Q7k9kAHDsYIcI3hR87lVQvpAnsfec1yDBU3QktGZE3_Stz5_EbaKw
+    flow: xtls-rprx-vision
+    name: vr
+    network: tcp
+    port: 443
+    reality-opts:
+      public-key: a-ZgWQYHZLiUwwYpIJVoG8ZKvpgdagS4oJuyoeZ0GVk
+      short-id: "98"
+      support-x25519mlkem768: true
+    server: dng.dngh.space
+    tls: true
+    type: vless
+    udp: true
+    uuid: 032e4a20-bf59-4bab-bd70-8ba700d18ce7
+    servername: www.amazon.com
+  - alpn:
+      - h3
+    client-fingerprint: chrome
+    name: hy2-dng
+    obfs: salamander
+    obfs-password: ovuk22w7qx2vesht
+    password: zrbc4rrvgwx0td1y
+    port: 443
+    server: dng.dngh.space
+    sni: dng.dngh.space
+    type: hysteria2
+    udp: true
 proxy-providers:
   Subscribe:
     type: http
@@ -54,14 +62,6 @@ proxy-providers:
     path: ./proxy_providers/leaf-cdn.yaml
     benchmark-url: http://cp.cloudflare.com
     interval: 7200
-proxies:
-- name: ts-main
-  type: tailscale
-  auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
-
-- {"type":"vless","name":"vr-dng","server":"dng.dngh.space","port":443,"uuid":"032e4a20-bf59-4bab-bd70-8ba700d18ce7","udp":true,"tls":true,"flow":"xtls-rprx-vision","client-fingerprint":"chrome","skip-cert-verify":false,"xudp":true,"reality-opts":{"public-key":"a-ZgWQYHZLiUwwYpIJVoG8ZKvpgdagS4oJuyoeZ0GVk","short-id":"0dcea7","_spider-x":"/fc55d402046f08d"},"network":"tcp","encryption":"mlkem768x25519plus.random.0rtt.bZPo3Xj-gaPmv5smxYXYet5nKmbYFhmEo2Ja70Mj-n0","servername":"amzn.com"}
-
-- {"type":"hysteria2","name":"hy2-dng","server":"dng.dngh.space","port":443,"ports":"20000-50000","sni":"dng.dngh.space","obfs":"salamander","obfs-password":"ovuk22w7qx2vesht","skip-cert-verify":false,"fast-open":false,"auth":"zrbc4rrvgwx0td1y"}
 proxy-groups:
   - name: Local US
     type: url-test
@@ -69,7 +69,7 @@ proxy-groups:
     interval: 300
     tolerance: 100
     proxies:
-      - vr-dng
+      - vr
       - hy2-dng
   - name: CF US
     type: url-test
@@ -94,11 +94,9 @@ proxy-groups:
       - CF US
       - Airport US
 rules:
-  # 1. 访问 Tailnet 内设备的 Tailscale IP 段
   - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
-
-  # 2. 通过 MagicDNS 名称访问内网设备（需在 Tailscale 控制台开启 MagicDNS）
   - DOMAIN-SUFFIX,ts.net,ts-main
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,个人代理,Proxy,no-resolve
   - RULE-SET,个人直连,DIRECT,no-resolve
   - RULE-SET,apple-cn,DIRECT,no-resolve
@@ -108,10 +106,6 @@ rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - RULE-SET,private,DIRECT,no-resolve
   - RULE-SET,privatecidr,DIRECT,no-resolve
-  # Tailscale：控制面与 tailnet 流量直连，避免走代理
-  - DOMAIN-SUFFIX,ts.net,DIRECT
-  - DOMAIN-SUFFIX,tailscale.com,DIRECT
-  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - MATCH,Proxy
 rule-providers:
   个人直连:
@@ -149,3 +143,81 @@ rule-providers:
     url: https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/clash/ipcidr/private.txt
     path: ./ruleset/privatecidr.yaml
     interval: 86400
+sub-rules: {}
+dns:
+  enable: false
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*"
+    - +.lan
+    - +.local
+    - time.*.com
+    - ntp.*.com
+    - +.market.xiaomi.com
+  use-hosts: false
+  use-system-hosts: false
+  respect-rules: false
+  default-nameserver:
+    - tls://223.5.5.5
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver: []
+  fallback: []
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+    domain:
+      - +.google.com
+      - +.facebook.com
+      - +.youtube.com
+hosts: {}
+tun:
+  enable: false
+  stack: mixed
+  auto-route: true
+  auto-redirect: false
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+  route-exclude-address: []
+  mtu: 1500
+  device: Mihomo
+  strict-route: false
+sniffer:
+  enable: false
+  parse-pure-ip: true
+  force-dns-mapping: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+        - 80
+        - 443
+      override-destination: false
+    TLS:
+      ports:
+        - 443
+  skip-domain:
+    - +.push.apple.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:67c:4e8::/48
+    - 2001:b28:f23c::/47
+    - 2001:b28:f23f::/48
+    - 2a0a:f280:203::/48
