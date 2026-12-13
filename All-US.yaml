@@ -38,7 +38,6 @@ dns:
   - +.duolingo.cn
   - +.taobao.com
   - +.dngh.space
-  # Tailscale MagicDNS 不走 fake-ip
   - +.ts.net
 proxy-providers:
   Subscribe:
@@ -55,6 +54,9 @@ proxy-providers:
     benchmark-url: http://cp.cloudflare.com
     interval: 7200
 proxies:
+- name: ts-main
+  type: tailscale
+  auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
 - name: leaf-v+r
   type: vless
   server: 192.129.211.150
@@ -127,6 +129,9 @@ proxy-groups:
       - CF US
       - Airport US
 rules:
+  - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
+  - DOMAIN-SUFFIX,ts.net,ts-main
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,个人代理,Proxy,no-resolve
   - RULE-SET,个人直连,DIRECT,no-resolve
   - RULE-SET,apple-cn,DIRECT,no-resolve
@@ -136,10 +141,6 @@ rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - RULE-SET,private,DIRECT,no-resolve
   - RULE-SET,privatecidr,DIRECT,no-resolve
-  # Tailscale：控制面与 tailnet 流量直连，避免走代理
-  - DOMAIN-SUFFIX,ts.net,DIRECT
-  - DOMAIN-SUFFIX,tailscale.com,DIRECT
-  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - MATCH,Proxy
 rule-providers:
   个人直连:
