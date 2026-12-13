@@ -1,0 +1,151 @@
+mode: rule
+log-level: warning
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-range-v6: fc00::/18
+  cache-algorithm: arc
+  listen: :53
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  fake-ip-filter:
+  - geosite:cn
+  - geosite:private
+  - +.steamcdn-a.akamaihd.net
+  - +.api.steampowered.com
+  - +.cm.steampowered.com
+  - +.steamserver.net
+  - +.api.wizconnected.cn
+  - +.sodalife.xyz
+  - +.hnnx.com
+  - +.battleofballs.com
+  - +.59wanmei.com
+  - +.17wanxiao.com
+  - +.updates.cdn-apple.com
+  - +.aihuoshi.net
+  - +.hsmap.com
+  - +.huoshi.cloud
+  - +.vicp.fun
+  - +.checkhere.top
+  - +.time.windows.com
+  - +.duolingo.cn
+  - +.taobao.com
+  - +.dngh.space
+  # Tailscale MagicDNS 不走 fake-ip
+  - +.ts.net
+proxy-providers:
+  Subscribe:
+    type: http
+    url: https://leaf-3001.dngh.space/2cXaAxRGfddmGz2yx1wA/download/collection/ALL-US
+    interval: 7200
+    path: ./proxy_providers/Subscribe.yaml
+    benchmark-url: http://cp.cloudflare.com
+    benchmark-timeout: 2
+  leaf-cdn:
+    type: http
+    url: https://leaf-3001.dngh.space/2cXaAxRGfddmGz2yx1wA/download/cf-new-proxy?target=ClashMeta
+    path: ./proxy_providers/leaf-cdn.yaml
+    benchmark-url: http://cp.cloudflare.com
+    interval: 7200
+proxies:
+- name: ts-main
+  type: tailscale
+  auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
+
+- {"type":"vless","name":"vr-dng","server":"dng.dngh.space","port":443,"uuid":"032e4a20-bf59-4bab-bd70-8ba700d18ce7","udp":true,"tls":true,"flow":"xtls-rprx-vision","client-fingerprint":"chrome","skip-cert-verify":false,"xudp":true,"reality-opts":{"public-key":"a-ZgWQYHZLiUwwYpIJVoG8ZKvpgdagS4oJuyoeZ0GVk","short-id":"0dcea7","_spider-x":"/fc55d402046f08d"},"network":"tcp","encryption":"mlkem768x25519plus.random.0rtt.bZPo3Xj-gaPmv5smxYXYet5nKmbYFhmEo2Ja70Mj-n0","servername":"amzn.com"}
+
+- {"type":"hysteria2","name":"hy2-dng","server":"dng.dngh.space","port":443,"ports":"20000-50000","sni":"dng.dngh.space","obfs":"salamander","obfs-password":"ovuk22w7qx2vesht","skip-cert-verify":false,"fast-open":false,"auth":"zrbc4rrvgwx0td1y"}
+proxy-groups:
+  - name: Local US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - vr-dng
+      - hy2-dng
+  - name: CF US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    use:
+      - leaf-cdn
+  - name: Airport US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    use:
+      - Subscribe
+  - name: Proxy
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - Local US
+      - CF US
+      - Airport US
+rules:
+  # 1. 访问 Tailnet 内设备的 Tailscale IP 段
+  - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
+
+  # 2. 通过 MagicDNS 名称访问内网设备（需在 Tailscale 控制台开启 MagicDNS）
+  - DOMAIN-SUFFIX,ts.net,ts-main
+  - RULE-SET,个人代理,Proxy,no-resolve
+  - RULE-SET,个人直连,DIRECT,no-resolve
+  - RULE-SET,apple-cn,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - GEOIP,LAN,DIRECT,no-resolve
+  - RULE-SET,private,DIRECT,no-resolve
+  - RULE-SET,privatecidr,DIRECT,no-resolve
+  # Tailscale：控制面与 tailnet 流量直连，避免走代理
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - MATCH,Proxy
+rule-providers:
+  个人直连:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelDirect.yaml
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelDirect.txt
+  个人代理:
+    behavior: domain
+    format: text
+    interval: 86400
+    type: http
+    path: ./ruleset/personnelProxy.txt
+    url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelProxy.txt
+  apple-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/apple-cn.yaml
+    url: https://fastly.jsdelivr.net/gh/xndeye/rule-merger@release/apple@cn.yaml
+    interval: 86400
+  private:
+    type: http
+    format: yaml
+    behavior: domain
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+    path: ./ruleset/private.yaml
+    interval: 86400
+  privatecidr:
+    type: http
+    format: yaml
+    behavior: ipcidr
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/clash/ipcidr/private.txt
+    path: ./ruleset/privatecidr.yaml
+    interval: 86400

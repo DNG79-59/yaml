@@ -38,6 +38,8 @@ dns:
   - +.duolingo.cn
   - +.taobao.com
   - +.dngh.space
+  # Tailscale MagicDNS 不走 fake-ip
+  - +.ts.net
 proxy-providers:
   Subscribe:
     type: http
@@ -134,6 +136,10 @@ rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - RULE-SET,private,DIRECT,no-resolve
   - RULE-SET,privatecidr,DIRECT,no-resolve
+  # Tailscale：控制面与 tailnet 流量直连，避免走代理
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - MATCH,Proxy
 rule-providers:
   个人直连:
