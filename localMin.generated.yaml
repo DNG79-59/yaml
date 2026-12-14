@@ -1,6 +1,17 @@
 mode: rule
 log-level: warning
 ipv6: true
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  route-exclude-address:
+  - 100.64.0.0/10
+  - fd7a:115c:a1e0::/48
+  exclude-interface:
+  - tailscale0
 dns:
   enable: true
   ipv6: true
@@ -15,29 +26,14 @@ dns:
   nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
+  nameserver-policy:
+    +.ts.net: 100.100.100.100
   fake-ip-filter:
-  - geosite:cn
-  - geosite:private
-  - +.steamcdn-a.akamaihd.net
-  - +.api.steampowered.com
-  - +.cm.steampowered.com
-  - +.steamserver.net
-  - +.api.wizconnected.cn
-  - +.sodalife.xyz
-  - +.hnnx.com
-  - +.battleofballs.com
-  - +.59wanmei.com
-  - +.17wanxiao.com
-  - +.updates.cdn-apple.com
-  - +.aihuoshi.net
-  - +.hsmap.com
-  - +.huoshi.cloud
-  - +.vicp.fun
-  - +.checkhere.top
-  - +.time.windows.com
-  - +.duolingo.cn
-  - +.taobao.com
-  - +.dngh.space
+  - +.ts.net - geosite:cn - geosite:private - +.steamcdn-a.akamaihd.net - +.api.steampowered.com
+    - +.cm.steampowered.com - +.steamserver.net - +.api.wizconnected.cn - +.sodalife.xyz
+    - +.hnnx.com - +.battleofballs.com - +.59wanmei.com - +.17wanxiao.com - +.updates.cdn-apple.com
+    - +.aihuoshi.net - +.hsmap.com - +.huoshi.cloud - +.vicp.fun - +.checkhere.top
+    - +.time.windows.com - +.duolingo.cn - +.taobao.com - +.dngh.space
 proxies:
 - type: vless
   name: leaf-v+r
@@ -631,6 +627,10 @@ proxy-groups:
   - Proxy
   - DIRECT
 rules:
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+- DOMAIN-SUFFIX,ts.net,DIRECT
+- DOMAIN-SUFFIX,tailscale.com,DIRECT
 - RULE-SET,个人代理,Proxy,no-resolve
 - RULE-SET,个人直连,DIRECT,no-resolve
 - RULE-SET,emby,Proxy,no-resolve
