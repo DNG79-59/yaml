@@ -40,7 +40,7 @@ dns:
     "+.ts.net": "100.100.100.100"
 # fake-ip-filter：命中的域名直接返回真实IP，不走fake-ip
   fake-ip-filter:
-  - +.ts.net
+    - +.ts.net
     - geosite:cn
     - geosite:private
     - +.steamcdn-a.akamaihd.net
