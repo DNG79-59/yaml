@@ -1,3 +1,4 @@
+#SUBSCRIBED https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/Stash-US.yaml
 mode: rule
 log-level: warning
 ipv6: false
@@ -18,6 +19,7 @@ dns:
   # MagicDNS 设备名通常为 <设备>.<网络>.ts.net，查询真实地址时交给 ts-main。
   nameserver-policy:
     '*.*.ts.net': 'ts://ts-main'
+    "+.ts.net": "100.100.100.100"
   fake-ip-filter:
   - '*.*.ts.net'
   - geosite:cn
@@ -59,7 +61,9 @@ proxy-providers:
 proxies:
   - name: ts-main
     type: tailscale
-    udp: true
+    direct-peer-udp: true
+    dialer-proxy: Proxy
+    auto-route-disabled: true
     auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
   - client-fingerprint: chrome
     encryption: mlkem768x25519plus.random.0rtt.aXidWDZaBOXLcJQf-dGPg4QMxYdl_kV6xezMRDsXxdB_W4NKnXa-1JKz94gaBdWZBiIEIzkc0bckgbhij5BcJUrJVLWGRFBgstw9NqVM65hmPcdUs-pIxlw3yiPEQInLfSQCMCw1gek-8bEWSbBnqrMnOmpdMbufkJlIL8yz2wUOsXZZIAgsWVlRuulMpGJBmAAqEfe_EEM1UHWSGpKaOVQD7BPDogoZpdoBzYjBbNvFYSV-P_Bj2hUjr7KxxTMfqiIl38eppJw9FIyX3mQZfjQUNFGtC7SVcltPNIBCqeaoOlpgOMEYDIldeZNHZDqpMjMzEzSrgLEBd4cOqqJ_utKA8lNMOpw2QXg6qazGDQghzFOUoGJiLaCQLiCrGcR_C3EpHrUnjCNcXREVkMyo_AhaMHMhwmuMF3oDG6zONDpdgboOPhkIK1cLU3fFO1QR9UrDbQW9tOeeCGWoYSLFbpJw77yjr3zExfSCy8Y8A2GgYog1KCVhPCAuEaXBpBOpxIheXStWIDsAJvoNH2yQV3gVEbynMKYf0Awn5hRvFqo0rbxsw7Z5vqd-GwGWb5gFbtl4WikRwXgpkomiMZmPOacvG4in1geLdggfmmqmwYMCx9yt-zq8I4mEwrBVocbCAuXI5oasi5ClUjddSIKBJ8N2kkBHr2SYGtkqJ2pPX6dBpDAZ01OerDqZt4ayVpS_zzvPn-dQSUCsaPgLXOQEbbenu5t_dSMF8OmBl2ddiRGhElq740huaZShEtVWe0km54gKFKjPNsZAipyTVUpKnOB_7AaKTauYWCtOSucEEAKTGZqGaNOqcQGJ3zCjsENR5KvAu9HAqzoiT2hNS5hlhBgD83Nnt0SeA5Wkh5u2eAgv4ZuhW0O9p5zAATQ-C5Wd8JSipvEVPxoxigsgsWSdNBq4d6KlxMMcUrV2mHGDToTC9diW_Ke6CZgSqeS28kYrA0xa2qm13ilkGXIimCuhqmCq0RdYb_cCxKy_1uY1UnIEOIq6tjCQNeNlawq8cTRx16qLI5c4xoUKmZJX1gpB2AnCJLgju7aGGSpTk6K8fUpUeDtAzFU4j5iBH8pnHPvMhJummmSv31Ei0CvIctIkK2uyrsSa5iRK9ttwgoTJSIOqV0xmVcxPOHPJ-5Ql1ceGg5kAard6xeY5GUWSW4c-9kcRT6KhFfSlPIsTlDuVrKAIlkwXNbCUcxNr9_ymIhyuurHGJSRS7zduOSukQvUg8eAqASoKC8s_e8o3GMGivvbGxTc0hNemmlIQHAfNQ_XK6rnFk4dPCqabYZpcGzuMviuZm6y_CLusxjSqNSR9gri8QUCLO9lzdaWFDCZMAwt9IeUkwNaViRto8fKHNcAwmCHL9alUkbc5mrog5UDMxWid5euZqgM8YMudxXV2UfYJpQgC5mstajPOLosbyBOtRRHLxDg7G2i6VmmWDqVSUlw9z8rNPGx56ko3RrdzEfJDg2SF3OAXmUwpygDHdOJuisxkv6tbUyA4MRgdaJtFRYMAD_yCZmFvG8Q7k9kAHDsYIcI3hR87lVQvpAnsfec1yDBU3QktGZE3_Stz5_EbaKw
@@ -122,8 +126,8 @@ proxy-groups:
       - Airport US
 rules:
   - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
+  - IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve
   - DOMAIN-REGEX,^[^.]+\.[^.]+\.ts\.net$,ts-main
-  - DOMAIN-SUFFIX,ts.net,DIRECT
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,个人代理,Proxy,no-resolve
   - RULE-SET,个人直连,DIRECT,no-resolve

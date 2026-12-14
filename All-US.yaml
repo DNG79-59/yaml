@@ -1,6 +1,20 @@
 mode: rule
 log-level: warning
 ipv6: false
+tun:
+  enable: true
+  stack: mixed # 或 system / gvisor，按实际平台调整
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  # 1. 绕过 Tailscale CGNAT IPv4 与 IPv6 专属网段
+  route-exclude-address:
+    - 100.64.0.0/10
+    - fd7a:115c:a1e0::/48
+  # 2. 按实际系统网卡名称排除 Tailscale 网卡（注意：不能与 include-interface 同时配置）
+  # Windows 常见为 Tailscale，Linux 常见为 tailscale0，macOS 视情况为 utun 等
+  exclude-interface:
+    - tailscale0
 dns:
   enable: true
   ipv6: false
@@ -15,7 +29,10 @@ dns:
   nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
+  nameserver-policy:
+    "+.ts.net": "100.100.100.100"
   fake-ip-filter:
+  - +.ts.net
   - geosite:cn
   - geosite:private
   - +.steamcdn-a.akamaihd.net
@@ -38,7 +55,6 @@ dns:
   - +.duolingo.cn
   - +.taobao.com
   - +.dngh.space
-  - +.ts.net
 proxy-providers:
   Subscribe:
     type: http
@@ -54,9 +70,6 @@ proxy-providers:
     benchmark-url: http://cp.cloudflare.com
     interval: 7200
 proxies:
-- name: ts-main
-  type: tailscale
-  auth-key: tskey-auth-k44Cc4kg7z11CNTRL-xMmShGgsrwBRXZGHoFmxwB9JJEUNU7pz
 - name: leaf-v+r
   type: vless
   server: 192.129.211.150
@@ -129,8 +142,9 @@ proxy-groups:
       - CF US
       - Airport US
 rules:
-  - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
-  - DOMAIN-SUFFIX,ts.net,ts-main
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ts.net,DIRECT
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,个人代理,Proxy,no-resolve
   - RULE-SET,个人直连,DIRECT,no-resolve
