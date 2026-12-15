@@ -70,6 +70,34 @@ proxy-providers:
     benchmark-url: http://cp.cloudflare.com
     interval: 7200
 proxies:
+- client-fingerprint: chrome
+  encryption: mlkem768x25519plus.random.0rtt.aXidWDZaBOXLcJQf-dGPg4QMxYdl_kV6xezMRDsXxdB_W4NKnXa-1JKz94gaBdWZBiIEIzkc0bckgbhij5BcJUrJVLWGRFBgstw9NqVM65hmPcdUs-pIxlw3yiPEQInLfSQCMCw1gek-8bEWSbBnqrMnOmpdMbufkJlIL8yz2wUOsXZZIAgsWVlRuulMpGJBmAAqEfe_EEM1UHWSGpKaOVQD7BPDogoZpdoBzYjBbNvFYSV-P_Bj2hUjr7KxxTMfqiIl38eppJw9FIyX3mQZfjQUNFGtC7SVcltPNIBCqeaoOlpgOMEYDIldeZNHZDqpMjMzEzSrgLEBd4cOqqJ_utKA8lNMOpw2QXg6qazGDQghzFOUoGJiLaCQLiCrGcR_C3EpHrUnjCNcXREVkMyo_AhaMHMhwmuMF3oDG6zONDpdgboOPhkIK1cLU3fFO1QR9UrDbQW9tOeeCGWoYSLFbpJw77yjr3zExfSCy8Y8A2GgYog1KCVhPCAuEaXBpBOpxIheXStWIDsAJvoNH2yQV3gVEbynMKYf0Awn5hRvFqo0rbxsw7Z5vqd-GwGWb5gFbtl4WikRwXgpkomiMZmPOacvG4in1geLdggfmmqmwYMCx9yt-zq8I4mEwrBVocbCAuXI5oasi5ClUjddSIKBJ8N2kkBHr2SYGtkqJ2pPX6dBpDAZ01OerDqZt4ayVpS_zzvPn-dQSUCsaPgLXOQEbbenu5t_dSMF8OmBl2ddiRGhElq740huaZShEtVWe0km54gKFKjPNsZAipyTVUpKnOB_7AaKTauYWCtOSucEEAKTGZqGaNOqcQGJ3zCjsENR5KvAu9HAqzoiT2hNS5hlhBgD83Nnt0SeA5Wkh5u2eAgv4ZuhW0O9p5zAATQ-C5Wd8JSipvEVPxoxigsgsWSdNBq4d6KlxMMcUrV2mHGDToTC9diW_Ke6CZgSqeS28kYrA0xa2qm13ilkGXIimCuhqmCq0RdYb_cCxKy_1uY1UnIEOIq6tjCQNeNlawq8cTRx16qLI5c4xoUKmZJX1gpB2AnCJLgju7aGGSpTk6K8fUpUeDtAzFU4j5iBH8pnHPvMhJummmSv31Ei0CvIctIkK2uyrsSa5iRK9ttwgoTJSIOqV0xmVcxPOHPJ-5Ql1ceGg5kAard6xeY5GUWSW4c-9kcRT6KhFfSlPIsTlDuVrKAIlkwXNbCUcxNr9_ymIhyuurHGJSRS7zduOSukQvUg8eAqASoKC8s_e8o3GMGivvbGxTc0hNemmlIQHAfNQ_XK6rnFk4dPCqabYZpcGzuMviuZm6y_CLusxjSqNSR9gri8QUCLO9lzdaWFDCZMAwt9IeUkwNaViRto8fKHNcAwmCHL9alUkbc5mrog5UDMxWid5euZqgM8YMudxXV2UfYJpQgC5mstajPOLosbyBOtRRHLxDg7G2i6VmmWDqVSUlw9z8rNPGx56ko3RrdzEfJDg2SF3OAXmUwpygDHdOJuisxkv6tbUyA4MRgdaJtFRYMAD_yCZmFvG8Q7k9kAHDsYIcI3hR87lVQvpAnsfec1yDBU3QktGZE3_Stz5_EbaKw
+  flow: xtls-rprx-vision
+  name: vr
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: a-ZgWQYHZLiUwwYpIJVoG8ZKvpgdagS4oJuyoeZ0GVk
+    short-id: "98"
+    support-x25519mlkem768: true
+  server: dng.dngh.space
+  tls: true
+  type: vless
+  udp: true
+  uuid: 032e4a20-bf59-4bab-bd70-8ba700d18ce7
+  servername: www.amazon.com
+- alpn:
+    - h3
+  client-fingerprint: chrome
+  name: hy2-dng
+  obfs: salamander
+  obfs-password: ovuk22w7qx2vesht
+  password: zrbc4rrvgwx0td1y
+  port: 443
+  server: dng.dngh.space
+  sni: dng.dngh.space
+  type: hysteria2
+  udp: true
 - name: leaf-v+r
   type: vless
   server: 192.129.211.150
@@ -126,6 +154,14 @@ proxy-groups:
     tolerance: 100
     use:
       - leaf-cdn
+  - name: Local MY
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - vr
+      - hy2-dng
   - name: Airport US
     type: url-test
     url: http://www.gstatic.com/generate_204
@@ -140,6 +176,7 @@ proxy-groups:
     proxies:
       - Local US
       - CF US
+      - Local MY
       - Airport US
 rules:
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
