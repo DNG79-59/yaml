@@ -66,7 +66,7 @@ dns:
     
 proxies:
   - name: "socks1"
-    type: "socks"
+    type: "socks5"
     server: "192.129.211.150"
     port: 8080
     username: "6T2N2JDwRC"
@@ -91,7 +91,7 @@ proxies:
     tfo: true
 
   - name: leaf-hy2-IPLC
-    type: "socks"
+    type: "socks5"
     server: "192.129.211.150"
     port: 8080
     username: "6T2N2JDwRC"
