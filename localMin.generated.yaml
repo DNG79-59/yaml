@@ -345,202 +345,130 @@ proxies:
   - h2
   - http/1.1
 - name: leaf-hy2-IPLC | ldy | 新加坡 IPLC 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 新加坡 IPLC 01
 - name: leaf-hy2-IPLC | ldy | 新加坡 IPLC 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 新加坡 IPLC 02
 - name: leaf-hy2-IPLC | ldy | 美国 IPLC 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 美国 IPLC 01
 - name: leaf-hy2-IPLC | ldy | 美国 IPLC 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 美国 IPLC 02
 - name: leaf-hy2-IPLC | ldy | 美国 IPLC 03
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 美国 IPLC 03
 - name: leaf-hy2-IPLC | ldy | 美国 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 美国 02
 - name: leaf-hy2-IPLC | ldy | 美国 03
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 美国 03
 - name: leaf-hy2-IPLC | ldy | 日本 IPLC 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 日本 IPLC 01
 - name: leaf-hy2-IPLC | ldy | 日本 IPLC 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 日本 IPLC 02
 - name: leaf-hy2-IPLC | ldy | 香港 IPLC 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 香港 IPLC 01
 - name: leaf-hy2-IPLC | ldy | 香港 IPLC 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 香港 IPLC 02
 - name: leaf-hy2-IPLC | ldy | 新加坡 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 新加坡 01
 - name: leaf-hy2-IPLC | ldy | 新加坡 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 新加坡 02
 - name: leaf-hy2-IPLC | ldy | 香港 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 香港 01
 - name: leaf-hy2-IPLC | ldy | 香港 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 香港 02
 - name: leaf-hy2-IPLC | ldy | 日本 01
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 日本 01
 - name: leaf-hy2-IPLC | ldy | 日本 02
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: ldy | 日本 02
 - name: leaf-hy2-IPLC | HK-ALIYUN
-  type: hysteria2
+  type: socks
   server: 192.129.211.150
-  port: 443
-  password: f9cea999
-  sni: www.bing.com
-  skip-cert-verify: true
-  up: 100 Mbps
-  down: 200 Mbps
-  fast-open: true
+  port: 8080
+  username: 6T2N2JDwRC
+  password: RixA46Z2F4
   dialer-proxy: HK-ALIYUN
 proxy-groups:
 - name: leaf-hy2-load-balance
