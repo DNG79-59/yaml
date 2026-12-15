@@ -93,8 +93,56 @@ proxies:
     sni: dng.dngh.space
     type: hysteria2
     udp: true
+  - name: leaf-v+r
+    type: vless
+    server: 192.129.211.150
+    port: 443
+    uuid: 8786eb4c-fea5-4f12-c07b-4229fa702c7b
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    skip-cert-verify: false
+    xudp: true
+    reality-opts:
+      public-key: AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs
+      short-id: 887ffd18
+    network: tcp
+    encryption: none
+    servername: download.lenovo.com
+  - name: leaf-cdn
+    type: vless
+    server: leaf.dngh.space
+    port: 8443
+    uuid: 1673661d-9643-492b-a4f4-8adb319b429e
+    network: ws
+    tls: true
+    ws-opts:
+      path: /sudhgs
+      Host: leaf.dngh.space
+    servername: leaf.dngh.space
+  - name: leaf-hy2
+    type: hysteria2
+    server: 192.129.211.150
+    port: 443
+    ports: 20000-50000
+    hop-interval: 30
+    password: f9cea999
+    sni: www.apple.com
+    skip-cert-verify: true
+    alpn:
+    - h3
 proxy-groups:
   - name: Local US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - leaf-v+r
+      - leaf-cdn
+      - leaf-hy2
+  - name: Local MY
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
@@ -123,6 +171,7 @@ proxy-groups:
     proxies:
       - Local US
       - CF US
+      - Local MY
       - Airport US
 rules:
   - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
