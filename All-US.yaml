@@ -98,6 +98,9 @@ proxies:
   sni: dng.dngh.space
   type: hysteria2
   udp: true
+- {"type":"hysteria2","name":"nga-hy2","server":"166.1.246.235","port":45636,"password":"f9cea999","skip-cert-verify":false,"tfo":false,"fingerprint":"4e0752b41b4ecda8452a5f64b5a7ffbccfab2da351e37fb8a89244024be1bd3c"}
+- {"type":"vless","name":"nga-v+r","server":"100.77.175.48","port":443,"uuid":"8786eb4c-fea5-4f12-c07b-4229fa702c7b","udp":true,"tls":true,"flow":"xtls-rprx-vision","client-fingerprint":"chrome","skip-cert-verify":false,"xudp":true,"reality-opts":{"public-key":"AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs","short-id":"887ffd18"},"network":"tcp","encryption":"none","servername":"download.lenovo.com"}
+
 - name: leaf-v+r
   type: vless
   server: 192.129.211.150
@@ -138,7 +141,16 @@ proxies:
   alpn:
   - h3
 proxy-groups:
-  - name: Local US
+  - name: Local nga US
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies:
+      - nga-hy2
+      - nga-v+r
+
+  - name: Local leaf US
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
@@ -174,7 +186,8 @@ proxy-groups:
     url: http://www.gstatic.com/generate_204
     interval: 300
     proxies:
-      - Local US
+      - Local nga US
+      - Local leaf US
       - CF US
       - Local MY
       - Airport US
