@@ -22,8 +22,8 @@ dns:
     "+.ts.net": "100.100.100.100"
   fake-ip-filter:
   - '*.*.ts.net'
-  - geosite:cn
-  - geosite:private
+  - rule-set:geosite-cn
+  - rule-set:geosite-private
   - +.steamcdn-a.akamaihd.net
   - +.api.steampowered.com
   - +.cm.steampowered.com
@@ -175,18 +175,16 @@ proxy-groups:
       - Airport US
 rules:
   - IP-CIDR,100.64.0.0/10,ts-main,no-resolve
-  - IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+  - IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
   - DOMAIN-REGEX,^[^.]+\.[^.]+\.ts\.net$,ts-main
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - RULE-SET,个人代理,Proxy,no-resolve
   - RULE-SET,个人直连,DIRECT,no-resolve
-  - RULE-SET,apple-cn,DIRECT,no-resolve
-  - GEOSITE,private,DIRECT
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT,no-resolve
-  - GEOIP,LAN,DIRECT,no-resolve
-  - RULE-SET,private,DIRECT,no-resolve
-  - RULE-SET,privatecidr,DIRECT,no-resolve
+  - RULE-SET,apple-cn,DIRECT
+  - RULE-SET,geosite-private,DIRECT
+  - RULE-SET,geosite-cn,DIRECT
+  - RULE-SET,geoip-private,DIRECT,no-resolve
+  - RULE-SET,geoip-cn,DIRECT,no-resolve
   - MATCH,Proxy
 rule-providers:
   个人直连:
@@ -205,22 +203,36 @@ rule-providers:
     url: https://raw.githubusercontent.com/DNG79-59/yaml/refs/heads/main/personnelProxy.txt
   apple-cn:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./ruleset/apple-cn.yaml
-    url: https://fastly.jsdelivr.net/gh/xndeye/rule-merger@release/apple@cn.yaml
-    interval: 86400
-  private:
-    type: http
-    format: yaml
     behavior: domain
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
-    path: ./ruleset/private.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs
+    path: ./ruleset/apple-cn.mrs
     interval: 86400
-  privatecidr:
+  geosite-private:
     type: http
-    format: yaml
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+    path: ./ruleset/geosite-private.mrs
+    interval: 86400
+  geosite-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+    path: ./ruleset/geosite-cn.mrs
+    interval: 86400
+  geoip-private:
+    type: http
     behavior: ipcidr
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/clash/ipcidr/private.txt
-    path: ./ruleset/privatecidr.yaml
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+    path: ./ruleset/geoip-private.mrs
+    interval: 86400
+  geoip-cn:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
+    path: ./ruleset/geoip-cn.mrs
     interval: 86400
