@@ -98,8 +98,36 @@ proxies:
   sni: dng.dngh.space
   type: hysteria2
   udp: true
-- {"type":"hysteria2","name":"nga-hy2","server":"166.1.246.235","port":45636,"password":"f9cea999","skip-cert-verify":false,"tfo":false,"fingerprint":"4e0752b41b4ecda8452a5f64b5a7ffbccfab2da351e37fb8a89244024be1bd3c"}
-- {"type":"vless","name":"nga-v+r","server":"166.1.246.235","port":443,"uuid":"8786eb4c-fea5-4f12-c07b-4229fa702c7b","udp":true,"tls":true,"flow":"xtls-rprx-vision","client-fingerprint":"chrome","skip-cert-verify":false,"xudp":true,"reality-opts":{"public-key":"AdRsOpscVUqnEJiOqA4LeM3VE9X50xg2FMjFp-CxQSs","short-id":"887ffd18"},"network":"tcp","encryption":"none","servername":"download.lenovo.com"}
+- type: hysteria2
+  name: nga-hy2
+  server: nga.hidns.cc
+  port: 443
+  password: l7g1vahwodx0cj2a
+  sni: nga.hidns.cc
+  obfs: salamander
+  obfs-password: xk0gdxc3jme32rws
+  skip-cert-verify: false
+  tfo: false
+
+- type: vless
+  name: nga-v+r
+  server: nga.hidns.cc
+  port: 443
+  uuid: 55899356-282c-43fd-bdb3-0fd3c1c18033
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  skip-cert-verify: false
+  xudp: true
+  reality-opts:
+    public-key: OLpPWh5ydBwJNKu7rezXd-dm7m25aoO-Or_93Whf-Dw
+    short-id: 188be2813d
+    support-x25519mlkem768: true
+    _spider-x: /5642dca98605107
+  network: tcp
+  encryption: mlkem768x25519plus.random.0rtt.vCevAHjHsCyvAAxuCSI07WvJdYdAA1O-2DaVe2ttzQpemOYkZZlhrlVlOjVlSLmb2sjLtnZKpSsRl1oBxls4jjaLXNwyTbhnkbOS-nqWu-GJjNRCUZbDtNBzyvW666yvKAW9apyBZqiToapzqINYMNg4ERbNpFNYd8GiknKB7gAwgOWjFMkDDKxAx_wTmqIIAvB33BW6qXOjnZZho5kU2NWeFvdPwTMcIVde-3AwX6JhjPdnPlXByZw5LcmEyAdzANBeitW9fFWJjDlhLYBZ4wZ_5aR69VUkdwstg_u4IeIFUwgSKGnH3VWdCaaLD-rPPZwZl4eumSQ4rulfVawhqdAbejeNzgRL19vKeJRtoHM_7Ye3jUeZIWAZ_LSfwqS9w8GCHLQTTDsgTuUwm-mwtZSdK6oZxTE9uzC-OrE3hUmwDzhu5Em3MlRP6UKNt3codZdWg5xbvnJd1NEAwqlJhEIoWRpQhiu5vgXMtEEXOvUgI_BO9GWMiThy-cZnvlh7oQSOtSd23knGFAYloIA5PPOquIZIZkzID9MEvhRDxViKu9i424snoMGX7QZeUdcCQVB3fUk9GjtDr9GUh6uoi6uG9dcZKwCDnlte9ecLWVYOsQBsVSh_2fIRFAbIlfNCJroj3tekNtR-pDawecRk7GTH0HRtTQS_JHBL8TjL_uhuPrIN_5s3CIF8qlVW1ClwU0Ja74NdcPa_8TMllUxsuflhpCtWvTtrALZUAxFMPbxhxhO4YvjCqpmoguzC04PAo7GKQmexf6dGJXEj6ZMFJvGm0_gFzGy1C4Ovo2a5ruAu85orZuVV4Qw9t2x6tGAQIldZnCxlcWWuvKiB8nCQZGUc30SIgmpVDexkAnmr7Dhu_1t_H4ldM5Zh2kxhJwCdqqxliYBXzTpyXshmJIEKsFQn76HNe7sv0-mq_2YPUjizbrpUeAXArccXmIs5Zou_g1SHYhqx4MTNdCnMn_G9bRos0IAXXtWb6RdZdyow3bEjzRKCI-KUvMZG_RzE3EjMjMFuWEm5wsuAznxI5ydx4mMdVfiuVMC6JEtNJuUgxiOP5OO4gBZLPXhhW5MkxVAj6FaAQumgQ3OS-Fkx-bNi4dODwAQl1shrkQFPNrl2nMSUaNBODwp_DrR9Umy-IDWMyugcVKUMzBtn5iUDBKCbWPtA1tQ6QbAtUSTKXUdB-xcWtAU-uNYRGfVyQKO99pKG79i5owJT1riqtCaDwrDI8IezbUgxzmslbhybGCYczNZH-NU4BaYFg9tyEpd9Z2A6kjaC5CnEshlU1rFPZ3ougiM-cVZTFIcovAW6-5SqDWx6MupZcqV6cqWD2ndmUGuMvgQ7AVuhooOOQ7kbaCIdXbo3JhV_DOcSpVtiWrEV7nV1oSCEhNZtUGanguUNslZF55G6A0a1fkxNtVBwUYmuFcp2dYEp46ZQ2mCURFQs-qJDeBBN_-Ns8JAU3BoIjsRWVqVHFfVs8QfCkdoohCUmMTRduSSYSRJSWeuGL3GwKrN6mShZ6Ykb7wM9hBIfQqsilLk2b0OEZlDhiArwJtZlbwQcRCkEeelhtLNncai5DZ4
+  servername: www.cloudflare.com
 
 - name: leaf-v+r
   type: vless
