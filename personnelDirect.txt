@@ -7,6 +7,7 @@
 +.duolingo.cn
 +.taobao.com
 +.vicp.fun
++.hidns.cc
 
 +.api.wizconnected.cn
 +.sodalife.xyz
