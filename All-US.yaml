@@ -100,6 +100,8 @@ proxies:
   udp: true
 - type: hysteria2
   name: nga-hy2
+  alpn:
+    - h3
   server: nga.hidns.cc
   port: 443
   password: l7g1vahwodx0cj2a
@@ -122,7 +124,7 @@ proxies:
   xudp: true
   reality-opts:
     public-key: OLpPWh5ydBwJNKu7rezXd-dm7m25aoO-Or_93Whf-Dw
-    short-id: 188be2813d
+    short-id: bb793eb8b48401e1
     support-x25519mlkem768: true
     _spider-x: /5642dca98605107
   network: tcp
